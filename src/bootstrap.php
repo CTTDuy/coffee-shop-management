@@ -100,7 +100,7 @@ function require_admin(): array { return current_admin() ?? redirect('/admin/log
 
 function drink_image(string $image): string
 {
-    return $image === '' ? '/assets/img/no-photo.svg' : (str_starts_with($image, 'seed/') ? '/assets/img/' . substr($image, 5) : '/upload/' . rawurlencode($image));
+    return $image === '' ? '/assets/img/no-photo.svg' : (str_starts_with($image, 'seed/') ? '/assets/img/' . substr($image, 5) . '?v=' . (int) @filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/img/' . substr($image, 5)) : '/upload/' . rawurlencode($image));
 }
 
 /** Giỏ chỉ giữ mã món và số lượng. Tên và giá luôn đọc lại từ CSDL. */

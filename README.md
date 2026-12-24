@@ -1,4 +1,4 @@
-# Coffee Project
+# D Coffee
 
 *[English below](#english)*
 
@@ -99,9 +99,11 @@ Viết bằng PHP thuần và MariaDB, không dùng framework.
 - Trả tiền bằng thẻ hay ví điện tử.
 - Tài khoản riêng cho thu ngân và người pha chế. Hiện cả quán dùng chung một loại tài khoản quản lý.
 
-## Ảnh
+## Ảnh và phông chữ
 
 Nguồn và giấy phép của từng ảnh: [docs/NGUON-ANH.md](docs/NGUON-ANH.md).
+
+Phông chữ [Bricolage Grotesque](public/assets/fonts/OFL-BricolageGrotesque.txt) và [Be Vietnam Pro](public/assets/fonts/OFL-BeVietnamPro.txt), đều theo giấy phép OFL.
 
 ---
 
@@ -177,4 +179,4 @@ The tests leave sample orders and accounts in the data. To start clean, run `doc
 - Card or e-wallet payments.
 - Separate accounts for cashiers and baristas. The whole shop shares one kind of admin account.
 
-Photo sources and licences: [docs/NGUON-ANH.md](docs/NGUON-ANH.md).
+Photo sources and licences: [docs/NGUON-ANH.md](docs/NGUON-ANH.md). The fonts, [Bricolage Grotesque](public/assets/fonts/OFL-BricolageGrotesque.txt) and [Be Vietnam Pro](public/assets/fonts/OFL-BeVietnamPro.txt), are under the OFL.

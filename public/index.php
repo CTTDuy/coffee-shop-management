@@ -12,11 +12,17 @@ page_top('Trang chủ');
 ?>
 <section class="hero">
     <div class="wrap">
-        <h1>Coffee Shop</h1>
-        <p>Chọn món trước, tới quán là có. Hoặc giữ một bàn rồi thong thả ghé.</p>
-        <a class="btn" href="#menu">Xem menu</a>
+        <h1>Chọn món trước, tới quán là có</h1>
+        <p>Đặt món ở đây rồi ghé lấy, trả tiền tại quầy. Muốn ngồi lại thì giữ một bàn.</p>
+        <p class="actions"><a class="btn" href="#menu">Xem menu</a> <a class="btn quiet" href="#dat-ban">Đặt bàn</a></p>
     </div>
+    <img src="/assets/img/nhom-ly.jpg" alt="Cappuccino, cà phê sữa đá, matcha và trà đào trong ly in logo chữ D" width="1400" height="1120">
 </section>
+<ul class="facts wrap">
+    <li><strong>07:00 tới 22:00</strong>Mở cửa mỗi ngày</li>
+    <li><strong>Trả tiền tại quầy</strong>Không cần thẻ hay chuyển khoản trước</li>
+    <li><strong>Theo dõi đơn</strong>Xem quán pha tới đâu ngay trên trang</li>
+</ul>
 <main>
 <section id="menu" class="wrap">
     <h2>Menu</h2>
@@ -38,8 +44,12 @@ page_top('Trang chủ');
         <?php endforeach ?>
     </div>
 </section>
-<section id="dat-ban" class="wrap narrow">
-    <h2>Đặt bàn</h2>
+<section id="dat-ban" class="wrap booking">
+    <div class="booking-side">
+        <h2>Đặt bàn</h2>
+        <p>Quán nhận khách từ 07:00 tới 22:00 mỗi ngày.</p>
+    </div>
+    <div class="booking-form">
     <?php show_errors($errors) ?>
     <form method="post" action="/reserve.php" class="stack">
         <?= csrf_field() ?>
@@ -58,6 +68,7 @@ page_top('Trang chủ');
         <label>Lời nhắn <textarea name="message" maxlength="300" rows="3"><?= $val('message') ?></textarea></label>
         <button class="btn">Đặt bàn</button>
     </form>
+    </div>
 </section>
 </main>
 <?php page_bottom();
