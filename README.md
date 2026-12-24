@@ -26,7 +26,7 @@ Quán:
 - Nhận đơn và chuyển từng bước: mới, đang pha, chờ lấy, đã thanh toán. Đơn chưa thanh toán thì hủy được.
 - Thêm, sửa, ẩn, xóa món, kèm ảnh.
 - Xem, tìm, xóa đặt bàn.
-- Xem doanh thu hôm nay và 7 ngày. Chỉ tính đơn đã thanh toán.
+- Xem doanh thu hôm nay và 7 ngày. Chỉ tính đơn đã thanh toán, vào ngày quán nhận tiền.
 
 Khách trả tiền tại quầy, rồi quán bấm "Đã nhận tiền".
 
@@ -75,6 +75,12 @@ Kiểm riêng phần chặn thử mật khẩu (sai năm lần thì phải đợ
 python3 tests/test_login_limit.py
 ```
 
+Kiểm riêng doanh thu tính theo ngày nhận tiền:
+
+```bash
+python3 tests/test_paid_day.py
+```
+
 Bài kiểm tra tạo đơn và tài khoản thử trong dữ liệu. Muốn sạch lại thì chạy `docker compose down -v` rồi bật lại. Lệnh này xóa cả dữ liệu bạn đã nhập.
 
 ## Trong thư mục có gì
@@ -82,13 +88,13 @@ Bài kiểm tra tạo đơn và tài khoản thử trong dữ liệu. Muốn s�
 ```
 public/       các trang khách mở được
   admin/      trang của quán
-  assets/     CSS và ảnh
+  assets/     CSS, ảnh và phông chữ
   upload/     ảnh món do quán tải lên
 src/          phần dùng chung: kết nối dữ liệu, đăng nhập, khung trang
 database/     tạo bảng và dữ liệu mẫu
 docker/       cấu hình máy chủ
 tests/        bài kiểm tra tự động
-docs/         ghi chú và nguồn ảnh
+docs/         so sánh với bản 2020, nguồn ảnh, ảnh chụp màn hình
 ```
 
 Viết bằng PHP thuần và MariaDB, không dùng framework.
@@ -101,7 +107,7 @@ Viết bằng PHP thuần và MariaDB, không dùng framework.
 
 ## Ảnh và phông chữ
 
-Nguồn và giấy phép của từng ảnh: [docs/NGUON-ANH.md](docs/NGUON-ANH.md).
+Hình món là hình 3D tự dựng, không phải ảnh chụp. Nguồn và giấy phép của từng ảnh: [docs/NGUON-ANH.md](docs/NGUON-ANH.md).
 
 Phông chữ [Bricolage Grotesque](public/assets/fonts/OFL-BricolageGrotesque.txt) và [Be Vietnam Pro](public/assets/fonts/OFL-BeVietnamPro.txt), đều theo giấy phép OFL.
 
@@ -129,7 +135,7 @@ The shop can:
 - move each order along: new, making, ready, paid. Unpaid orders can be cancelled
 - add, edit, hide and delete drinks, with photos
 - view, search and delete bookings
-- see revenue for today and the last 7 days, counting paid orders only
+- see revenue for today and the last 7 days, counting paid orders only, on the day they were paid
 
 Customers pay at the counter, then the shop marks the order as paid.
 
@@ -171,6 +177,12 @@ To check the login limit on its own (five wrong tries, then a 15-minute wait):
 python3 tests/test_login_limit.py
 ```
 
+To check that revenue counts on the day an order is paid:
+
+```bash
+python3 tests/test_paid_day.py
+```
+
 The tests leave sample orders and accounts in the data. To start clean, run `docker compose down -v` and start the site again. This also deletes anything you entered yourself.
 
 ### Not done
@@ -179,4 +191,6 @@ The tests leave sample orders and accounts in the data. To start clean, run `doc
 - Card or e-wallet payments.
 - Separate accounts for cashiers and baristas. The whole shop shares one kind of admin account.
 
-Photo sources and licences: [docs/NGUON-ANH.md](docs/NGUON-ANH.md). The fonts, [Bricolage Grotesque](public/assets/fonts/OFL-BricolageGrotesque.txt) and [Be Vietnam Pro](public/assets/fonts/OFL-BeVietnamPro.txt), are under the OFL.
+Built with plain PHP and MariaDB, no framework.
+
+The drink pictures are 3D renders made for this site, not photos. Image sources and licences: [docs/NGUON-ANH.md](docs/NGUON-ANH.md). The fonts, [Bricolage Grotesque](public/assets/fonts/OFL-BricolageGrotesque.txt) and [Be Vietnam Pro](public/assets/fonts/OFL-BeVietnamPro.txt), are under the OFL.
