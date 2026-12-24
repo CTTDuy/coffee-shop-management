@@ -69,6 +69,12 @@ Bật trang lên trước, rồi:
 python3 tests/test_app.py
 ```
 
+Kiểm riêng phần chặn thử mật khẩu (sai năm lần thì phải đợi 15 phút):
+
+```bash
+python3 tests/test_login_limit.py
+```
+
 Bài kiểm tra tạo đơn và tài khoản thử trong dữ liệu. Muốn sạch lại thì chạy `docker compose down -v` rồi bật lại. Lệnh này xóa cả dữ liệu bạn đã nhập.
 
 ## Trong thư mục có gì
@@ -89,7 +95,7 @@ Viết bằng PHP thuần và MariaDB, không dùng framework.
 
 ## Chưa làm
 
-- Giới hạn số lần đăng nhập sai. Người lạ có thể thử mật khẩu mãi, nên đừng đưa thẳng lên mạng.
+- Những thứ cần có để đưa lên mạng: HTTPS, chỗ đổi mật khẩu, quên mật khẩu.
 - Trả tiền bằng thẻ hay ví điện tử.
 - Tài khoản riêng cho thu ngân và người pha chế. Hiện cả quán dùng chung một loại tài khoản quản lý.
 
@@ -157,11 +163,17 @@ With the site running:
 python3 tests/test_app.py
 ```
 
+To check the login limit on its own (five wrong tries, then a 15-minute wait):
+
+```bash
+python3 tests/test_login_limit.py
+```
+
 The tests leave sample orders and accounts in the data. To start clean, run `docker compose down -v` and start the site again. This also deletes anything you entered yourself.
 
 ### Not done
 
-- A limit on failed logins. Anyone could keep guessing passwords, so don't put the site online as it is.
+- What a public site needs: HTTPS, and a way to change or reset a password.
 - Card or e-wallet payments.
 - Separate accounts for cashiers and baristas. The whole shop shares one kind of admin account.
 

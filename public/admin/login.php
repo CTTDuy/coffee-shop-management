@@ -6,12 +6,11 @@ if (current_admin()) { redirect('/admin/'); }
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_post();
-    $a = q('SELECT id, password_hash FROM admins WHERE username = ?', [mb_scrub(input('username'))])->fetch();
-    if (password_ok($a ?: null)) {
-        login_as_user('admin', $a['id']);
+    $id = try_login('admin', $errors);
+    if ($id !== null) {
+        login_as_user('admin', $id);
         redirect('/admin/');
     }
-    $errors[] = 'Sai tên đăng nhập hoặc mật khẩu.';
 }
 page_top('Đăng nhập quản lý', 'admin');
 ?>

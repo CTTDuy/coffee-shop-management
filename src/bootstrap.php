@@ -14,6 +14,9 @@ const ORDER_NEXT = [
     'ready' => ['paid', 'cancelled'], 'paid' => [], 'cancelled' => [],
 ];
 const MAX_QTY = 50;
+const LOGIN_MINUTES = 15;
+const LOGIN_MAX = 5;      // số lần sai cho một tên đăng nhập, từ một địa chỉ mạng
+const LOGIN_MAX_IP = 50;  // số lần sai cho mọi tên cộng lại, từ một địa chỉ mạng
 
 function db(): PDO
 {
@@ -129,6 +132,41 @@ function password_ok(?array $account): bool
     static $dummy = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
     $pass = $_POST['password'] ?? '';
     return is_string($pass) && password_verify($pass, $account['password_hash'] ?? $dummy) && $account !== null;
+}
+
+/**
+ * Tìm tài khoản và kiểm mật khẩu. $kind là 'guest' hoặc 'admin'.
+ * Trả về mã tài khoản, hoặc null kèm lý do trong $errors.
+ */
+function try_login(string $kind, array &$errors): ?int
+{
+    $table = ['guest' => 'guests', 'admin' => 'admins'][$kind];
+    $username = input('username');
+    // Tên đăng nhập dài nhất 30 ký tự, dài hơn thì chắc chắn sai.
+    $key = mb_substr($username, 0, 30);
+    $ip = $_SERVER['REMOTE_ADDR'];
+
+    q('DELETE FROM login_attempts WHERE tried_at < NOW() - INTERVAL ' . LOGIN_MINUTES . ' MINUTE');
+    // Ghi trước rồi mới đếm: gửi nhiều yêu cầu cùng lúc cũng không lách được giới hạn.
+    q('INSERT INTO login_attempts (kind, username, ip) VALUES (?, ?, ?)', [$kind, $key, $ip]);
+    $attempt = db()->lastInsertId();
+    $same = (int) q('SELECT COUNT(*) FROM login_attempts WHERE kind = ? AND username = ? AND ip = ?', [$kind, $key, $ip])->fetchColumn();
+    $all = (int) q('SELECT COUNT(*) FROM login_attempts WHERE ip = ?', [$ip])->fetchColumn();
+    if ($same > LOGIN_MAX || $all > LOGIN_MAX_IP) {
+        // Lần bị chặn không tính, để hết 15 phút là thử lại được.
+        q('DELETE FROM login_attempts WHERE id = ?', [$attempt]);
+        http_response_code(429);
+        $errors[] = 'Sai quá nhiều lần. Bạn đợi ' . LOGIN_MINUTES . ' phút rồi thử lại nhé.';
+        return null;
+    }
+
+    $account = q("SELECT id, password_hash FROM $table WHERE username = ?", [$username])->fetch() ?: null;
+    if (!password_ok($account)) {
+        $errors[] = 'Sai tên đăng nhập hoặc mật khẩu.';
+        return null;
+    }
+    q('DELETE FROM login_attempts WHERE kind = ? AND username = ? AND ip = ?', [$kind, $key, $ip]);
+    return $account['id'];
 }
 
 require __DIR__ . '/layout.php';

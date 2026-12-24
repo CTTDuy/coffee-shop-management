@@ -6,12 +6,11 @@ if (current_guest()) { redirect('/account.php'); }
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_post();
-    $g = q('SELECT id, password_hash FROM guests WHERE username = ?', [input('username')])->fetch();
-    if (password_ok($g ?: null)) {
-        login_as_user('guest', $g['id']);
+    $id = try_login('guest', $errors);
+    if ($id !== null) {
+        login_as_user('guest', $id);
         redirect('/');
     }
-    $errors[] = 'Sai tên đăng nhập hoặc mật khẩu.';
 }
 page_top('Đăng nhập');
 ?>
