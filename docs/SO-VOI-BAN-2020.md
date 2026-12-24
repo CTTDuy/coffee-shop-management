@@ -31,4 +31,4 @@ Nên khi kiểm tra, đừng chỉ nhìn màn hình. Hãy xem cả thứ đã đ
 
 ## Thứ giữ lại
 
-Nền tối, ảnh cà phê lớn ở đầu trang, và dòng tên "CTTD & TTK, 2020".
+Các phần chính của trang: menu, giỏ, đặt bàn, trang quản lý. Và dòng tên "CTTD & TTK, 2020". Giao diện thì đã làm lại.

@@ -16,12 +16,14 @@ page_top('Giỏ của bạn');
         <?php show_errors($errors) ?>
         <p>Giỏ đang trống. <a href="/#menu">Xem menu</a></p>
     <?php else: ?>
+    <div class="cart">
+    <div>
     <div class="table-scroll"><table class="list">
         <thead><tr><th>Món</th><th>Giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead>
         <tbody>
         <?php foreach ($lines as $l): ?>
             <tr>
-                <td><?= e($l['name']) ?></td>
+                <td><div class="cart-drink"><img src="<?= e(drink_image($l['image'])) ?>" alt="" width="64" height="64"><?= e($l['name']) ?></div></td>
                 <td><?= money($l['price']) ?></td>
                 <td><form method="post" action="/cart_action.php"><?= csrf_field() ?>
                     <input type="hidden" name="action" value="update"><input type="hidden" name="drink_id" value="<?= $l['id'] ?>">
@@ -35,11 +37,11 @@ page_top('Giỏ của bạn');
         <?php endforeach ?>
         </tbody>
     </table></div>
-    <p class="total">Tổng cộng <strong><?= money($total) ?></strong></p>
     <form method="post" action="/cart_action.php"><?= csrf_field() ?><input type="hidden" name="action" value="clear"><button class="btn quiet">Bỏ hết giỏ</button></form>
 
-    <section class="narrow">
-        <h2>Đặt món</h2>
+    </div>
+    <section class="panel">
+        <p class="total">Tổng cộng <strong><?= money($total) ?></strong></p>
         <p>Bạn trả tiền tại quầy khi nhận món.</p>
         <?php show_errors($errors) ?>
         <form method="post" action="/checkout.php" class="stack">
@@ -53,6 +55,7 @@ page_top('Giỏ của bạn');
             <button class="btn">Đặt món</button>
         </form>
     </section>
+    </div>
     <?php endif ?>
 </main>
 <?php page_bottom();
