@@ -92,7 +92,6 @@ Viết bằng PHP thuần và MariaDB, không dùng framework.
 - Giới hạn số lần đăng nhập sai. Người lạ có thể thử mật khẩu mãi, nên đừng đưa thẳng lên mạng.
 - Trả tiền bằng thẻ hay ví điện tử.
 - Tài khoản riêng cho thu ngân và người pha chế. Hiện cả quán dùng chung một loại tài khoản quản lý.
-- Doanh thu theo lúc trả tiền. Hiện tính theo ngày đặt đơn: đơn đặt 23:50, trả tiền lúc 00:10 thì tính vào hôm trước.
 
 ## Ảnh
 
@@ -165,6 +164,5 @@ The tests leave sample orders and accounts in the data. To start clean, run `doc
 - A limit on failed logins. Anyone could keep guessing passwords, so don't put the site online as it is.
 - Card or e-wallet payments.
 - Separate accounts for cashiers and baristas. The whole shop shares one kind of admin account.
-- Revenue by payment time. It currently goes by order date: an order placed at 23:50 and paid at 00:10 counts for the day before.
 
 Photo sources and licences: [docs/NGUON-ANH.md](docs/NGUON-ANH.md).

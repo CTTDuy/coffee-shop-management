@@ -4,9 +4,9 @@ require dirname(__DIR__, 2) . '/src/bootstrap.php';
 
 $admin = require_admin();
 // Kết nối CSDL đã đặt múi giờ +07:00 nên CURDATE() và DATE() là ngày Việt Nam.
-$byDay = q("SELECT DATE(created_at) AS day, SUM(total) AS money, COUNT(*) AS orders FROM orders
-    WHERE status = 'paid' AND created_at >= CURDATE() - INTERVAL 6 DAY AND created_at < CURDATE() + INTERVAL 1 DAY
-    GROUP BY DATE(created_at)")->fetchAll(PDO::FETCH_UNIQUE);
+$byDay = q("SELECT DATE(paid_at) AS day, SUM(total) AS money, COUNT(*) AS orders FROM orders
+    WHERE status = 'paid' AND paid_at >= CURDATE() - INTERVAL 6 DAY AND paid_at < CURDATE() + INTERVAL 1 DAY
+    GROUP BY DATE(paid_at)")->fetchAll(PDO::FETCH_UNIQUE);
 $count = q('SELECT status, COUNT(*) FROM orders GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
 $waiting = 0;
 foreach (ORDER_NEXT as $status => $next) { if ($next) { $waiting += (int) ($count[$status] ?? 0); } }
@@ -34,7 +34,7 @@ page_top('Tổng quan', 'admin');
     </p>
     <h2>Từng ngày</h2>
     <div class="table-scroll"><table class="list">
-        <thead><tr><th>Ngày đặt</th><th>Đơn đã trả</th><th>Doanh thu</th></tr></thead>
+        <thead><tr><th>Ngày trả tiền</th><th>Đơn đã trả</th><th>Doanh thu</th></tr></thead>
         <tbody>
         <?php foreach ($days as $d => $row): ?>
             <tr><td><?= date('d/m/Y', strtotime($d)) ?></td><td><?= $row['orders'] ?></td><td><?= money($row['money']) ?></td></tr>

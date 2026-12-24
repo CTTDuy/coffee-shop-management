@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash("Đơn #$id vừa được người khác chuyển sang “" . ORDER_STATUS[$now] . '”. Bạn xem lại nhé.', 'error');
     } elseif (!in_array($to, ORDER_NEXT[$now], true)) {
         flash("Đơn #$id đang “" . ORDER_STATUS[$now] . '”, không chuyển sang “' . ORDER_STATUS[$to] . '” được.', 'error');
-    } elseif (q('UPDATE orders SET status = ? WHERE id = ? AND status = ?', [$to, $id, $now])->rowCount() !== 1) {
+    } elseif (q('UPDATE orders SET status = ?, paid_at = IF(? = \'paid\', NOW(), NULL) WHERE id = ? AND status = ?', [$to, $to, $id, $now])->rowCount() !== 1) {
         flash("Đơn #$id vừa được người khác chuyển trước. Bạn xem lại nhé.", 'error');
     } else {
         flash("Đơn #$id: " . ORDER_STATUS[$to] . '.');
