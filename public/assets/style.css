@@ -74,7 +74,7 @@ em { font-style: normal; color: var(--soft); }
 .drink { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto; min-width: 0; background: var(--sunk); border-radius: 16px; overflow: hidden; }
 .drink img { grid-area: 1 / 1 / 3 / 3; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--raised); }
 .drink h3, .drink .price { grid-row: 2; z-index: 1; margin: 0; align-self: stretch; display: flex; align-items: flex-end; padding: 72px 20px 16px; min-width: 0; }
-.drink::before { content: ""; grid-area: 2 / 1 / 3 / 3; z-index: 1; background: linear-gradient(to top, rgb(19 20 25 / .92), rgb(19 20 25 / 0)); }
+.drink::before { content: ""; grid-area: 2 / 1 / 3 / 3; z-index: 1; background: linear-gradient(to top, rgb(19 20 25 / .92), rgb(19 20 25 / .7) 50%, rgb(19 20 25 / 0)); }
 .drink h3 { grid-column: 1; font-size: 1.5rem; letter-spacing: -.015em; padding-right: 0; }
 .drink .price { grid-column: 2; font-weight: 600; font-size: 1.125rem; line-height: 1.5; color: var(--amber-light); white-space: nowrap; }
 .drink form { grid-column: 1 / -1; grid-row: 3; display: flex; gap: 8px; padding: 16px; }
@@ -136,6 +136,7 @@ input[type=file] { padding: 8px; }
 .cart-drink { display: flex; align-items: center; gap: 16px; font-weight: 600; }
 .cart-drink img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
 .cart .list td { vertical-align: middle; }
+.cart .list td:first-child { min-width: 12rem; }
 .panel { background: var(--sunk); border-radius: 16px; padding: 28px; }
 .panel .row2 { grid-template-columns: 1fr; }
 .panel .btn { width: 100%; }
@@ -181,9 +182,9 @@ a.status { margin-right: 24px; }
 .status-paid { color: var(--green); }
 .status-cancelled { color: var(--muted); }
 
+@media (max-width: 75rem) { .cart { grid-template-columns: 1fr; gap: 32px; } }
 @media (max-width: 60rem) {
-    .cart, .booking { grid-template-columns: 1fr; }
-    .cart { gap: 32px; }
+    .booking { grid-template-columns: 1fr; }
     .booking-side { min-height: 240px; border-radius: 16px 16px 0 0; }
     .booking-form { border-radius: 0 0 16px 16px; }
 }
