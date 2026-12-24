@@ -1,0 +1,156 @@
+/* Coffee Project. Nền tối #131419 và ảnh cà phê lớn giữ từ bản 2020. */
+:root {
+    --bg: #131419;
+    --panel: #1c1d24;
+    --line: #373842;
+    --text: #f1ece4;
+    --soft: #b3ada4;
+    --amber: #e0a04a;
+    --red: #ff8f80;
+    --green: #8ecb95;
+    --blue: #8fbce6;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; border-radius: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--bg); color: var(--text);
+    font: 400 1rem/1.6 Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { flex: 1; width: 100%; padding-bottom: 4rem; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--amber); text-underline-offset: .2em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+h1 { font-size: 2.25rem; margin: 2.5rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+p { margin: 0 0 1rem; overflow-wrap: anywhere; }
+
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+/* Trang hẹp vẫn thẳng lề trái với phần còn lại. */
+.wrap .narrow, .wrap.narrow > * { max-width: 40rem; }
+
+/* Đầu trang, cuối trang */
+.site-head { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 2rem; min-height: 4rem; }
+.brand { color: var(--text); font-size: 1.375rem; font-weight: 600; text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; }
+.site-nav a { color: var(--text); text-decoration: none; padding: .5rem 0; }
+.site-nav a:hover { color: var(--amber); }
+.site-nav form { margin: 0; }
+.site-foot { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 2rem; padding-block: 1.5rem; }
+.site-foot p { margin: 0; }
+
+/* Trang chủ */
+.hero {
+    position: relative; display: flex; align-items: center; min-height: 78vh;
+    background: #2a211b url("/assets/img/hero.jpg") center / cover no-repeat;
+}
+.hero::before { content: ""; position: absolute; inset: 0; background: rgba(19, 20, 25, .55); }
+.hero .wrap { position: relative; }
+.hero h1 { font-size: clamp(2.75rem, 9vw, 6rem); font-weight: 800; line-height: 1; margin: 0 0 1.25rem; }
+.hero p { font-size: 1.25rem; max-width: 30rem; margin-bottom: 2rem; }
+.hero ~ main > section { padding-top: 4rem; }
+.hero ~ main > section > h2 { font-size: clamp(2rem, 5vw, 3rem); text-transform: uppercase; margin: 0 0 1.5rem; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 1.5rem; }
+.drink { display: flex; flex-direction: column; min-width: 0; }
+.drink img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--panel); }
+.drink h3 { font-size: 1.25rem; margin: 1rem 0 .25rem; }
+.drink .price { color: var(--amber); margin-bottom: .75rem; }
+.drink form { display: flex; gap: .5rem; margin-top: auto; }
+.drink .btn { flex: 1; }
+
+/* Nút */
+.btn {
+    display: inline-block; min-height: 2.75rem; padding: .5rem 1.125rem;
+    font: inherit; font-weight: 600; line-height: 1.625rem; text-align: center; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--amber); background: var(--amber); color: var(--bg);
+}
+.btn:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn.quiet { background: transparent; border-color: var(--line); color: var(--text); font-weight: 400; }
+.btn.quiet:hover { border-color: var(--text); }
+.btn.danger { background: transparent; border-color: var(--red); color: var(--red); }
+.btn.danger:hover { background: var(--red); color: var(--bg); }
+
+/* Form */
+input, textarea, select {
+    font: inherit; color: var(--text); background: var(--panel);
+    border: 1px solid var(--line); border-bottom-color: var(--soft); padding: .5rem .75rem; min-height: 2.75rem; max-width: 100%;
+}
+input[type=number] { width: 5rem; }
+form.stack { display: grid; gap: 1.25rem; }
+form.stack label { display: grid; gap: .375rem; align-content: start; color: var(--soft); min-width: 0; }
+form.stack input, form.stack textarea { width: 100%; min-width: 0; }
+form.stack textarea { resize: vertical; }
+form.stack > .btn { justify-self: start; }
+form.stack p { margin: 0; }
+form.stack + p { margin-top: 1.5rem; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+input[type=file] { padding: .375rem; }
+::file-selector-button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); padding: .125rem .75rem; margin-right: .75rem; }
+.search { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1.5rem; }
+.search label { display: grid; gap: .375rem; flex: 0 1 24rem; color: var(--soft); }
+
+/* Báo tin */
+.alert { margin: 1rem 0; padding: .75rem 1rem; background: var(--panel); border: 1px solid; }
+.alert.ok { border-color: var(--green); color: var(--green); }
+.alert.error { border-color: var(--red); color: var(--red); }
+
+/* Bảng */
+.table-scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+table.list { width: 100%; border-collapse: collapse; }
+.list th, .list td { padding: .75rem 1.25rem .75rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.list th { color: var(--soft); font-weight: 400; white-space: nowrap; }
+.list td { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 7.5rem; }
+.list td img { width: 5rem; height: 3.75rem; object-fit: cover; max-width: none; background: var(--panel); }
+.list td form { display: flex; gap: .5rem; margin: 0 0 .5rem; }
+.list .btn { white-space: nowrap; }
+.list .off { color: var(--soft); }
+.list .off img { opacity: .5; }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
+.list .actions form { margin: 0; }
+.confirm summary { cursor: pointer; color: var(--red); padding: .5rem 0; white-space: nowrap; }
+.total { font-size: 1.25rem; }
+.total strong { color: var(--amber); margin-left: .5rem; }
+.pages { display: flex; gap: 1.5rem; }
+
+/* Quản lý */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin: 1.5rem 0; }
+.stat { padding: 1.25rem 1.25rem 1.25rem 0; }
+.stat strong { display: block; font-size: 1.875rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--soft); }
+.tabs { display: flex; flex-wrap: wrap; column-gap: 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.tabs a { color: var(--soft); text-decoration: none; padding: .625rem 0; border-bottom: 3px solid transparent; }
+.tabs a:hover { color: var(--text); }
+.tabs a.on { color: var(--text); border-color: var(--amber); }
+.status { font-weight: 600; white-space: nowrap; }
+a.status { margin-right: 1.5rem; }
+.status-new { color: var(--amber); }
+.status-making { color: var(--blue); }
+.status-ready { color: var(--text); }
+.status-paid { color: var(--green); }
+.status-cancelled { color: var(--soft); }
+
+@media (max-width: 40rem) {
+    h1 { font-size: 1.875rem; margin-top: 1.75rem; }
+    .site-head { position: static; }
+    .site-head .wrap { padding-block: .5rem; }
+    .site-nav { column-gap: 1.125rem; }
+    .hero { min-height: 68vh; }
+    .row2, .stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-top: 1px solid var(--line); }
+    .list th, .list td { padding-right: .75rem; }
+    .list td { min-width: 6.5rem; }
+    /* Bảng có nút bấm: mỗi dòng xếp thành khối để nút không bị khuất bên phải. */
+    .list:has(form), .list:has(form) tbody { display: block; }
+    .list:has(form) thead { display: none; }
+    .list:has(form) tr { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .list:has(form) td { padding: 0; border: 0; min-width: 0; }
+    .list:has(form) td:last-child { flex-basis: 100%; }
+    .list:has(form) td:empty { display: none; }
+    .area-guest .list:has(form) td:nth-child(4)::before { content: "Thành tiền: "; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

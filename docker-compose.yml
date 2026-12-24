@@ -1,0 +1,31 @@
+name: coffee-shop
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:${WEB_PORT:-8430}:80"]
+    environment:
+      DB_HOST: db
+      DB_NAME: coffeeshop
+      DB_USER: coffee
+      DB_PASS: ${DB_PASS:-coffee-local}
+    volumes:
+      - ./public:/var/www/html
+      - ./src:/var/www/src:ro
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: coffeeshop
+      MARIADB_USER: coffee
+      MARIADB_PASSWORD: ${DB_PASS:-coffee-local}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d:ro
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+volumes:
+  data:

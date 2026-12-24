@@ -1,0 +1,5 @@
+.env
+.DS_Store
+public/upload/*
+!public/upload/.gitkeep
+__pycache__/
