@@ -1,5 +1,7 @@
 # D Coffee
 
+[![Tests](https://github.com/CTTDuy/coffee-shop-management/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/CTTDuy/coffee-shop-management/actions/workflows/tests.yml?query=branch%3Amain)
+
 *[English below](#english)*
 
 Đây là bài cuối kỳ môn Công nghệ phần mềm năm 2020 của hai sinh viên, CTTD & TTK: một trang web cho quán cà phê.

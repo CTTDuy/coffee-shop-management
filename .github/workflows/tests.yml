@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Start the site
+        id: site
+        run: |
+          docker compose up -d --build
+          for _ in $(seq 60); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8430/; then exit 0; fi
+            sleep 2
+          done
+          echo "The site did not answer in time"
+          exit 1
+      - run: python3 tests/test_app.py
+      - run: python3 tests/test_login_limit.py
+        if: ${{ !cancelled() && steps.site.outcome == 'success' }}
+      - run: python3 tests/test_paid_day.py
+        if: ${{ !cancelled() && steps.site.outcome == 'success' }}
+      - name: Show the logs
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 300
